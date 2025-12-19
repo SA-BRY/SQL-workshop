@@ -1,0 +1,355 @@
+SQL INJECTION WORKSHOP - COMPLETE FOLDER STRUCTURE
+==================================================
+
+⚠️  INTENTIONALLY VULNERABLE - EDUCATIONAL USE ONLY
+
+sql-injection-workshop/
+│
+├── 📄 README.md                        # Main documentation (START HERE!)
+├── 📄 QUICK_START.md                   # 5-minute setup guide
+├── 📄 WORKSHOP_GUIDE.md                # Instructor lesson plans
+├── 📄 PROJECT_SUMMARY.md               # Project overview
+├── 📄 EXPLOITATION_EXAMPLES.md         # SQL injection payloads
+├── 📄 FOLDER_STRUCTURE.txt             # This file
+├── 📄 package.json                     # Root package.json
+├── 📄 .gitignore                       # Git ignore rules
+│
+├── 📁 database/                        # PostgreSQL setup
+│   ├── schema.sql                      # CREATE DATABASE + tables
+│   └── seed.sql                        # INSERT sample data
+│
+├── 📁 backend/                         # Node.js + Express server
+│   ├── package.json                    # Dependencies: express, pg, cors, dotenv
+│   ├── server.js                       # ❌ 5 VULNERABLE endpoints
+│   ├── db.js                           # PostgreSQL connection pool
+│   └── env-template.txt                # Environment variables template
+│
+└── 📁 frontend/                        # React + Vite application
+    ├── package.json                    # Dependencies: react, react-router-dom
+    ├── vite.config.js                  # Vite config with proxy
+    ├── index.html                      # HTML entry point
+    └── src/
+        ├── main.jsx                    # React entry point
+        ├── App.jsx                     # Main app with routing
+        ├── styles.css                  # Global styles (modern UI)
+        └── pages/
+            ├── Login.jsx               # ❌ Vulnerability #1: Auth bypass
+            ├── Users.jsx               # ❌ Vulnerability #2: Data extraction
+            ├── Products.jsx            # ❌ Vulnerability #3: Numeric injection
+            └── Orders.jsx              # ❌ Vulnerability #5: ORDER BY injection
+
+
+DOCUMENTATION FILES
+===================
+
+📄 README.md (2,500+ lines)
+   - Project overview
+   - Complete setup instructions
+   - Vulnerability explanations
+   - Troubleshooting guide
+   - Learning objectives
+   - Security warnings
+
+📄 QUICK_START.md (150+ lines)
+   - 5-minute setup
+   - Quick test scenarios
+   - Database reset commands
+   - Minimal instructions
+
+📄 WORKSHOP_GUIDE.md (1,000+ lines)
+   - Instructor lesson plans
+   - Step-by-step demonstrations
+   - Code review sessions
+   - Fixing exercises
+   - Common student questions
+   - Time management tips
+
+📄 PROJECT_SUMMARY.md (600+ lines)
+   - Complete file structure
+   - Vulnerability summary
+   - Quick commands
+   - Test scenarios
+   - Technology versions
+   - Checklist for workshop
+
+📄 EXPLOITATION_EXAMPLES.md (800+ lines)
+   - Actual SQL injection payloads
+   - curl commands for testing
+   - Advanced exploitation techniques
+   - Detection patterns
+   - Prevention methods
+   - Ethical guidelines
+
+
+BACKEND FILES
+=============
+
+📄 backend/server.js (200+ lines)
+   - Express server setup
+   - 5 intentionally vulnerable endpoints:
+     1. POST /api/login          - Authentication bypass
+     2. GET /api/users?search=   - Data extraction
+     3. GET /api/products?min=&max= - Numeric injection
+     4. DELETE /api/users/:id    - Destructive injection
+     5. GET /api/orders?sort=    - ORDER BY injection
+   - Extensive vulnerability comments
+   - No parameterized queries
+   - No input validation
+
+📄 backend/db.js (40+ lines)
+   - PostgreSQL connection pool
+   - Database configuration
+   - Connection error handling
+
+📄 backend/package.json
+   - express: ^4.18.2
+   - pg: ^8.11.3
+   - cors: ^2.8.5
+   - dotenv: ^16.3.1
+
+📄 backend/env-template.txt
+   - DATABASE_URL template
+   - PORT configuration
+
+
+FRONTEND FILES
+==============
+
+📄 frontend/src/App.jsx (60+ lines)
+   - React Router setup
+   - Navigation menu
+   - 4 page routes
+   - Warning messages
+
+📄 frontend/src/pages/Login.jsx (100+ lines)
+   - Email + Password inputs
+   - ❌ No validation
+   - Calls POST /api/login
+   - Example SQL injection payloads
+   - Displays server response
+
+📄 frontend/src/pages/Users.jsx (100+ lines)
+   - Search input
+   - ❌ No sanitization
+   - Calls GET /api/users?search=
+   - Example payloads
+   - Displays users in table
+
+📄 frontend/src/pages/Products.jsx (100+ lines)
+   - Min/Max price inputs
+   - ❌ No validation
+   - Calls GET /api/products
+   - Example payloads
+   - Displays products in table
+
+📄 frontend/src/pages/Orders.jsx (100+ lines)
+   - Sort field input
+   - ❌ No validation
+   - Calls GET /api/orders?sort=
+   - Example payloads
+   - Displays orders in table
+
+📄 frontend/src/styles.css (400+ lines)
+   - Modern, clean UI
+   - Gradient background
+   - Responsive design
+   - Warning styles
+   - Table styles
+   - Form styles
+
+📄 frontend/package.json
+   - react: ^18.2.0
+   - react-dom: ^18.2.0
+   - react-router-dom: ^6.20.0
+   - vite: ^5.0.8
+   - @vitejs/plugin-react: ^4.2.1
+
+
+DATABASE FILES
+==============
+
+📄 database/schema.sql (50+ lines)
+   - CREATE DATABASE sql_injection_lab
+   - CREATE TABLE users (id, email, password, role)
+   - CREATE TABLE products (id, name, price)
+   - CREATE TABLE orders (id, user_id, total, created_at)
+   - CREATE INDEX statements
+
+📄 database/seed.sql (60+ lines)
+   - 5 users (admin + regular users)
+   - 8 products (various prices)
+   - 5 orders (linked to users)
+   - Display inserted data
+
+
+VULNERABILITIES DEMONSTRATED
+=============================
+
+1. ❌ AUTHENTICATION BYPASS (POST /api/login)
+   Type: Boolean-based SQL Injection
+   File: backend/server.js (lines ~40-75)
+   Payload: admin@example.com' OR '1'='1' --
+
+2. ❌ DATA EXTRACTION (GET /api/users?search=)
+   Type: UNION-based SQL Injection
+   File: backend/server.js (lines ~77-105)
+   Payload: %' OR '1'='1
+
+3. ❌ NUMERIC INJECTION (GET /api/products?min=&max=)
+   Type: Numeric-based SQL Injection
+   File: backend/server.js (lines ~107-135)
+   Payload: 0 OR 1=1 --
+
+4. ❌ DESTRUCTIVE INJECTION (DELETE /api/users/:id)
+   Type: Stacked queries / Mass deletion
+   File: backend/server.js (lines ~137-165)
+   Payload: 1 OR 1=1
+
+5. ❌ ORDER BY INJECTION (GET /api/orders?sort=)
+   Type: Query logic manipulation
+   File: backend/server.js (lines ~167-200)
+   Payload: (CASE WHEN (1=1) THEN id ELSE total END)
+
+
+SETUP COMMANDS
+==============
+
+1. Database:
+   psql -U postgres -f database/schema.sql
+   psql -U postgres -f database/seed.sql
+
+2. Backend (Terminal 1):
+   cd backend
+   npm install
+   cp env-template.txt .env
+   npm run dev
+
+3. Frontend (Terminal 2):
+   cd frontend
+   npm install
+   npm run dev
+
+4. Open Browser:
+   http://localhost:5173
+
+
+QUICK TEST
+==========
+
+Login Bypass:
+  Email: admin@example.com' OR '1'='1' --
+  Password: anything
+  Result: ✅ Logged in as admin!
+
+Extract All Users:
+  Search: %' OR '1'='1
+  Result: ✅ All users displayed!
+
+
+RESET DATABASE
+==============
+
+psql -U postgres -c "DROP DATABASE IF EXISTS sql_injection_lab;"
+psql -U postgres -f database/schema.sql
+psql -U postgres -f database/seed.sql
+
+
+TECHNOLOGY STACK
+================
+
+Backend:
+  - Node.js 18+
+  - Express 4.18
+  - PostgreSQL 14+
+  - pg (node-postgres) 8.11
+
+Frontend:
+  - React 18
+  - React Router 6
+  - Vite 5
+
+Language:
+  - JavaScript (NO TypeScript)
+
+
+SECURITY WARNINGS
+=================
+
+⚠️  DO NOT deploy to production
+⚠️  DO NOT expose to the internet
+⚠️  DO NOT use real user data
+⚠️  DO NOT use as a template
+⚠️  ONLY for educational purposes
+
+
+PROJECT STATISTICS
+==================
+
+Total Files: 20+
+Total Lines of Code: 3,000+
+Documentation Lines: 5,000+
+Vulnerabilities: 5
+Pages: 4
+Endpoints: 5
+Database Tables: 3
+
+
+LEARNING OBJECTIVES
+===================
+
+After completing this workshop:
+✅ Understand how SQL injection works
+✅ Identify vulnerable code patterns
+✅ Execute SQL injection attacks (ethically)
+✅ Fix vulnerabilities with parameterized queries
+✅ Apply secure coding practices
+✅ Recognize the importance of input validation
+
+
+NEXT STEPS
+==========
+
+1. Read README.md
+2. Setup the application
+3. Try all 5 SQL injection attacks
+4. Review vulnerable code
+5. Practice fixing vulnerabilities
+6. Test that attacks no longer work
+7. Share knowledge with others
+
+
+SUPPORT
+=======
+
+Issues? Check:
+- README.md troubleshooting section
+- PostgreSQL is running
+- Ports 3000 and 5173 are available
+- Database connection string is correct
+- Terminal logs for errors
+
+
+LICENSE
+=======
+
+MIT License - Free for educational use
+
+
+CREATED FOR
+===========
+
+SQL Injection Security Workshops
+Educational Training Sessions
+Learning Secure Coding Practices
+
+
+REMEMBER
+========
+
+⚠️  This application is INTENTIONALLY INSECURE
+⚠️  Never deploy it publicly
+⚠️  Use knowledge for defense, not attack
+⚠️  Always practice ethical security testing
+
+Stay Secure! 🔒
+

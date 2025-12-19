@@ -1,0 +1,6 @@
+# Copy this file to .env in the backend directory
+# Then update the values as needed
+
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/sql_injection_lab
+PORT=3000
+
